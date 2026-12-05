@@ -1,0 +1,79 @@
+:root {
+  --radio-size: var(--icon-size-default);
+  --radio-gap: var(--spacing-2);
+  --radio-border-width: var(--border-width-default);
+  --radio-border-color: var(--color-border-dark);
+  --radio-bg: var(--color-bg-secondary);
+  --radio-checked-border: var(--color-primary);
+  --radio-checked-dot: var(--color-primary);
+  --radio-error-border: var(--color-danger-outline-border);
+  --radio-disabled-opacity: var(--button-disabled-opacity);
+  --radio-focus-ring: var(--color-focus-ring);
+  --radio-transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--radio-gap);
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.radio__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio__control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--radio-size);
+  height: var(--radio-size);
+  border: var(--radio-border-width) solid var(--radio-border-color);
+  border-radius: var(--radius-full);
+  background: var(--radio-bg);
+  transition: var(--radio-transition);
+}
+
+.radio__circle {
+  width: 50%;
+  height: 50%;
+  border-radius: var(--radius-full);
+  background: var(--radio-checked-dot);
+  transform: scale(0);
+  transition: var(--radio-transition);
+}
+
+.radio__input:checked ~ .radio__control {
+  border-color: var(--radio-checked-border);
+}
+
+.radio__input:checked ~ .radio__control .radio__circle {
+  transform: scale(1);
+}
+
+.radio__input:focus-visible ~ .radio__control {
+  outline: 3px solid var(--radio-focus-ring);
+  outline-offset: 2px;
+}
+
+.radio--error .radio__control {
+  border-color: var(--radio-error-border);
+}
+
+.radio--disabled {
+  cursor: not-allowed;
+  opacity: var(--radio-disabled-opacity);
+}
+
+.radio__label {
+  user-select: none;
+}

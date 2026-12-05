@@ -1,0 +1,58 @@
+{
+  "name": "udupi",
+  "version": "0.1.0",
+  "description": "A ReScript library",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/Udupi.mjs",
+  "exports": {
+    ".": "./src/Udupi.mjs",
+    "./styles.css": "./dist/styles/udupi.css",
+    "./controllers/alert": "./src/controllers/AlertController.mjs",
+    "./controllers/time": "./src/controllers/TimeController.mjs",
+    "./controllers/toast": "./src/controllers/ToastController.mjs",
+    "./controllers/tabs": "./src/controllers/TabsController.mjs",
+    "./controllers/slider": "./src/controllers/SliderController.mjs",
+    "./controllers/drawer": "./src/controllers/DrawerController.mjs",
+    "./controllers/dropzone": "./src/controllers/DropzoneController.mjs",
+    "./controllers/dropdown": "./src/controllers/DropdownController.mjs"
+  },
+  "sideEffects": [
+    "./src/**/*.css"
+  ],
+  "files": [
+    "src/**/*.res",
+    "src/**/*.resi",
+    "src/**/*.mjs",
+    "src/**/*.css",
+    "src/fonts/**/*.ttf",
+    "src/fonts/LICENSE"
+  ],
+  "peerDependencies": {
+    "@hotwired/stimulus": "^3.2.2"
+  },
+  "peerDependenciesMeta": {
+    "@hotwired/stimulus": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "res:build": "rescript build",
+    "res:clean": "rescript clean",
+    "res:dev": "rescript build -w",
+    "res:format": "find src example -type f \\( -name '*.res' -o -name '*.resi' \\) -exec rescript format {} +",
+    "build": "rescript build && node scripts/build-dist.mjs",
+    "example:build": "npm run build && bun build example/IndexMain.dist.mjs --outdir example/dist --target browser && bun build example/button/ButtonMain.dist.mjs --outdir example/button/dist --target browser && bun build example/badge/BadgeMain.dist.mjs --outdir example/badge/dist --target browser && bun build example/icon/IconMain.dist.mjs --outdir example/icon/dist --target browser && bun build example/alert/AlertMain.dist.mjs --outdir example/alert/dist --target browser && bun build example/tooltip/TooltipMain.dist.mjs --outdir example/tooltip/dist --target browser && bun build example/link/LinkMain.dist.mjs --outdir example/link/dist --target browser && bun build example/list/ListMain.dist.mjs --outdir example/list/dist --target browser && bun build example/checkbox/CheckboxMain.dist.mjs --outdir example/checkbox/dist --target browser && bun build example/radio/RadioMain.dist.mjs --outdir example/radio/dist --target browser && bun build example/switch/SwitchMain.dist.mjs --outdir example/switch/dist --target browser && bun build example/accordion/AccordionMain.dist.mjs --outdir example/accordion/dist --target browser && bun build example/autocomplete/AutocompleteMain.dist.mjs --outdir example/autocomplete/dist --target browser && bun build example/divider/DividerMain.dist.mjs --outdir example/divider/dist --target browser && bun build example/mail/MailMain.dist.mjs --outdir example/mail/dist --target browser && bun build example/time/TimeMain.dist.mjs --outdir example/time/dist --target browser && bun build example/toast/ToastMain.dist.mjs --outdir example/toast/dist --target browser && bun build example/textarea/TextareaMain.dist.mjs --outdir example/textarea/dist --target browser && bun build example/tabs/TabsMain.dist.mjs --outdir example/tabs/dist --target browser && bun build example/stepper/StepperMain.dist.mjs --outdir example/stepper/dist --target browser && bun build example/slider/SliderMain.dist.mjs --outdir example/slider/dist --target browser && bun build example/select/SelectMain.dist.mjs --outdir example/select/dist --target browser && bun build example/label/LabelMain.dist.mjs --outdir example/label/dist --target browser && bun build example/dialog/DialogMain.dist.mjs --outdir example/dialog/dist --target browser && bun build example/table/TableMain.dist.mjs --outdir example/table/dist --target browser && bun build example/input/InputMain.dist.mjs --outdir example/input/dist --target browser && bun build example/form-field/FormFieldMain.dist.mjs --outdir example/form-field/dist --target browser && bun build example/drawer/DrawerMain.dist.mjs --outdir example/drawer/dist --target browser && bun build example/dropzone/DropzoneMain.dist.mjs --outdir example/dropzone/dist --target browser && bun build example/dropdown/DropdownMain.dist.mjs --outdir example/dropdown/dist --target browser",
+    "example:dev": "npm run example:build && bun example/server.mjs"
+  },
+  "keywords": [
+    "rescript"
+  ],
+  "dependencies": {
+    "@rescript/runtime": "^12.3.1"
+  },
+  "devDependencies": {
+    "@hotwired/stimulus": "^3.2.2",
+    "rescript": "^12.3.1"
+  }
+}

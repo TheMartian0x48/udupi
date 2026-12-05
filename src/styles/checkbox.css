@@ -1,0 +1,93 @@
+:root {
+  --checkbox-size: var(--icon-size-default);
+  --checkbox-gap: var(--spacing-2);
+  --checkbox-radius: var(--radius-sm);
+  --checkbox-border-width: var(--border-width-default);
+  --checkbox-border-color: var(--color-border-dark);
+  --checkbox-bg: var(--color-bg-secondary);
+  --checkbox-checked-bg: var(--color-primary);
+  --checkbox-checked-border: var(--color-primary);
+  --checkbox-checked-color: var(--color-text-inverse);
+  --checkbox-error-border: var(--color-danger-outline-border);
+  --checkbox-disabled-opacity: var(--button-disabled-opacity);
+  --checkbox-focus-ring: var(--color-focus-ring);
+  --checkbox-transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--checkbox-gap);
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkbox__control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  border: var(--checkbox-border-width) solid var(--checkbox-border-color);
+  border-radius: var(--checkbox-radius);
+  background: var(--checkbox-bg);
+  transition: var(--checkbox-transition);
+}
+
+.checkbox--radius-none .checkbox__control {
+  border-radius: 0;
+}
+
+.checkbox__icon {
+  position: absolute;
+  opacity: 0;
+  color: var(--checkbox-checked-color);
+  font-size: var(--font-size-xs);
+}
+
+.checkbox__input:checked ~ .checkbox__control {
+  background: var(--checkbox-checked-bg);
+  border-color: var(--checkbox-checked-border);
+}
+
+.checkbox__input:checked ~ .checkbox__control .checkbox__icon--check {
+  opacity: 1;
+}
+
+.checkbox--indeterminate .checkbox__control {
+  background: var(--checkbox-checked-bg);
+  border-color: var(--checkbox-checked-border);
+}
+
+.checkbox--indeterminate .checkbox__control .checkbox__icon--indeterminate {
+  opacity: 1;
+}
+
+.checkbox__input:focus-visible ~ .checkbox__control {
+  outline: 3px solid var(--checkbox-focus-ring);
+  outline-offset: 2px;
+}
+
+.checkbox--error .checkbox__control {
+  border-color: var(--checkbox-error-border);
+}
+
+.checkbox--disabled {
+  cursor: not-allowed;
+  opacity: var(--checkbox-disabled-opacity);
+}
+
+.checkbox__label {
+  user-select: none;
+}

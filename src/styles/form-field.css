@@ -1,0 +1,35 @@
+:root {
+  --form-field-gap: var(--spacing-1);
+  --form-field-help-color: var(--color-text-secondary);
+  --form-field-error-color: var(--color-danger);
+  --form-field-icon-size: var(--icon-size-sm);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--form-field-gap);
+}
+
+.form-field__control {
+  min-width: 0;
+}
+
+.form-field__help {
+  color: var(--form-field-help-color);
+  font-size: var(--size-sm-font-size);
+}
+
+.form-field__error {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: var(--form-field-error-color);
+  font-size: var(--size-sm-font-size);
+}
+
+.form-field__error svg,
+.form-field__error i {
+  flex-shrink: 0;
+  font-size: var(--form-field-icon-size);
+}

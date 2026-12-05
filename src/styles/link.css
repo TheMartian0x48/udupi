@@ -1,0 +1,149 @@
+:root {
+  --link-font-weight: var(--font-weight-bold);
+  --link-line-height: 1;
+  --link-radius: var(--radius-md);
+  --link-round-radius: var(--radius-lg);
+  --link-border-width: var(--border-width-default);
+  --link-hover-border-width: var(--border-width-bold);
+  --link-transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease,
+    box-shadow 160ms ease;
+  --link-disabled-opacity: 0.48;
+
+  --link-primary-bg: var(--color-primary);
+  --link-primary-color: var(--color-text-inverse);
+  --link-secondary-bg: var(--color-secondary-bg);
+  --link-secondary-color: var(--color-secondary-text);
+  --link-danger-bg: var(--color-danger);
+  --link-danger-color: var(--color-text-inverse);
+  --link-primary-soft-bg: var(--color-primary-subtle-bg);
+  --link-primary-soft-color: var(--color-primary-subtle-text);
+  --link-secondary-soft-bg: var(--color-secondary-subtle-bg);
+  --link-secondary-soft-color: var(--color-secondary-subtle-text);
+  --link-danger-soft-bg: var(--color-danger-subtle-bg);
+  --link-danger-soft-color: var(--color-danger-subtle-text);
+  --link-primary-outline-border: var(--color-primary-outline-border);
+  --link-primary-outline-color: var(--color-primary-subtle-text);
+  --link-secondary-outline-border: var(--color-border-dark);
+  --link-secondary-outline-color: var(--color-secondary-subtle-text);
+  --link-danger-outline-border: var(--color-danger-outline-border);
+  --link-danger-outline-color: var(--color-danger-outline-text);
+  --link-focus-ring: var(--color-focus-ring);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  padding-block: var(--size-default-padding-block);
+  padding-inline: var(--size-default-padding-inline);
+  color: var(--link-primary-color);
+  background: var(--link-primary-bg);
+  border: var(--link-border-width) solid transparent;
+  border-radius: var(--link-radius);
+  cursor: pointer;
+  font-size: var(--size-default-font-size);
+  font-weight: var(--link-font-weight);
+  line-height: var(--link-line-height);
+  text-decoration: none;
+  transition: var(--link-transition);
+  height: fit-content;
+}
+
+.link:hover:not(.link--disabled) {
+  box-shadow: inset 0 0 0 calc(var(--link-hover-border-width) - var(--link-border-width)) currentColor;
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--link-focus-ring);
+  outline-offset: 3px;
+}
+
+.link--disabled {
+  cursor: not-allowed;
+  opacity: var(--link-disabled-opacity);
+}
+
+.link--secondary.link--solid {
+  color: var(--link-secondary-color);
+  background: var(--link-secondary-bg);
+}
+
+.link--danger.link--solid {
+  color: var(--link-danger-color);
+  background: var(--link-danger-bg);
+}
+
+.link--soft {
+  color: var(--link-primary-soft-color);
+  background: var(--link-primary-soft-bg);
+}
+
+.link--secondary.link--soft {
+  color: var(--link-secondary-soft-color);
+  background: var(--link-secondary-soft-bg);
+}
+
+.link--danger.link--soft {
+  color: var(--link-danger-soft-color);
+  background: var(--link-danger-soft-bg);
+}
+
+.link--outline {
+  color: var(--link-primary-outline-color);
+  background: transparent;
+  border-color: var(--link-primary-outline-border);
+}
+
+.link--secondary.link--outline {
+  color: var(--link-secondary-outline-color);
+  border-color: var(--link-secondary-outline-border);
+}
+
+.link--danger.link--outline {
+  color: var(--link-danger-outline-color);
+  border-color: var(--link-danger-outline-border);
+}
+
+.link--text {
+  color: var(--link-primary-outline-color);
+  background: transparent;
+}
+
+.link--secondary.link--text {
+  color: var(--link-secondary-outline-color);
+}
+
+.link--danger.link--text {
+  color: var(--link-danger-outline-color);
+}
+
+.link--sm {
+  padding-block: var(--size-sm-padding-block);
+  padding-inline: var(--size-sm-padding-inline);
+  font-size: var(--size-sm-font-size);
+}
+
+.link--md {
+  padding-block: var(--size-md-padding-block);
+  padding-inline: var(--size-md-padding-inline);
+  font-size: var(--size-md-font-size);
+}
+
+.link--lg {
+  padding-block: var(--size-lg-padding-block);
+  padding-inline: var(--size-lg-padding-inline);
+  font-size: var(--size-lg-font-size);
+}
+
+.link--round {
+  border-radius: var(--link-round-radius);
+}
+
+.link--pill {
+  border-radius: var(--radius-full);
+}
+
+.link--radius-none {
+  border-radius: 0;
+}

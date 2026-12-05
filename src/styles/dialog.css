@@ -1,0 +1,97 @@
+:root {
+  --dialog-radius: var(--radius-md);
+  --dialog-border-width: var(--border-width-default);
+  --dialog-border-color: var(--color-border);
+  --dialog-bg: var(--color-bg-secondary);
+  --dialog-padding: var(--spacing-5);
+  --dialog-gap: var(--spacing-4);
+  --dialog-shadow: 0 14px 30px rgb(0 0 0 / 0.16);
+  --dialog-backdrop-bg: rgb(0 0 0 / 0.48);
+  --dialog-title-font-size: var(--font-size-lg);
+  --dialog-title-font-weight: var(--font-weight-semibold);
+
+  --dialog-width-sm: calc(var(--spacing-8) * 10);
+  --dialog-width-md: calc(var(--spacing-8) * 14);
+  --dialog-width-lg: calc(var(--spacing-8) * 18);
+  --dialog-width-xl: calc(var(--spacing-8) * 24);
+}
+
+.dialog {
+  width: calc(100% - var(--spacing-8));
+  max-width: var(--dialog-width-md);
+  margin: auto;
+  padding: 0;
+  color: var(--color-text);
+  background: var(--dialog-bg);
+  border: var(--dialog-border-width) solid var(--dialog-border-color);
+  border-radius: var(--dialog-radius);
+  box-shadow: var(--dialog-shadow);
+}
+
+.dialog::backdrop {
+  background: var(--dialog-backdrop-bg);
+}
+
+.dialog--radius-none {
+  border-radius: 0;
+}
+
+.dialog--sm {
+  max-width: var(--dialog-width-sm);
+}
+
+.dialog--md {
+  max-width: var(--dialog-width-md);
+}
+
+.dialog--lg {
+  max-width: var(--dialog-width-lg);
+}
+
+.dialog--xl {
+  max-width: var(--dialog-width-xl);
+}
+
+.dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dialog-gap);
+  padding: var(--dialog-padding);
+}
+
+.dialog__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+}
+
+.dialog__title {
+  margin: 0;
+  font-size: var(--dialog-title-font-size);
+  font-weight: var(--dialog-title-font-weight);
+}
+
+.dialog__close-wrapper {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+.dialog__close {
+  margin: calc(var(--spacing-1) * -1);
+}
+
+.dialog__description {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.dialog__body {
+  min-width: 0;
+}
+
+.dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-2);
+}

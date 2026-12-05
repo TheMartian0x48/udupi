@@ -1,0 +1,52 @@
+/* Phosphor Icons — self-hosted @font-face declarations.
+   Fonts are vendored in ../../fonts/. Each weight file in this directory
+   only maps icon names to glyphs; load this file once alongside whichever
+   weight files you use. */
+
+@font-face {
+  font-family: "Phosphor-Thin";
+  src: url("../../fonts/Phosphor-Thin.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Phosphor-Light";
+  src: url("../../fonts/Phosphor-Light.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Phosphor";
+  src: url("../../fonts/Phosphor.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Phosphor-Bold";
+  src: url("../../fonts/Phosphor-Bold.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Phosphor-Fill";
+  src: url("../../fonts/Phosphor-Fill.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Phosphor-Duotone";
+  src: url("../../fonts/Phosphor-Duotone.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}

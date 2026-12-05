@@ -1,0 +1,85 @@
+:root {
+  --table-radius: var(--radius-md);
+  --table-border-width: var(--border-width-default);
+  --table-border-color: var(--color-border);
+  --table-bg: var(--color-bg-secondary);
+  --table-cell-padding-block: var(--size-default-padding-block);
+  --table-cell-padding-inline: var(--size-default-padding-inline);
+  --table-compact-padding-block: var(--size-sm-padding-block);
+  --table-compact-padding-inline: var(--size-sm-padding-inline);
+  --table-header-bg: var(--color-bg);
+  --table-header-font-weight: var(--font-weight-semibold);
+  --table-striped-bg: var(--color-bg);
+  --table-hover-bg: var(--color-primary-subtle-bg);
+  --table-caption-color: var(--color-text-secondary);
+  --table-max-height: none;
+}
+
+.table-container {
+  overflow: hidden;
+  border: var(--table-border-width) solid var(--table-border-color);
+  border-radius: var(--table-radius);
+}
+
+.table-container--radius-none {
+  border-radius: 0;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table-scroll--vertical {
+  max-height: var(--table-max-height);
+  overflow-y: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--table-bg);
+  font-size: var(--size-default-font-size);
+}
+
+.table__caption {
+  padding: var(--table-cell-padding-block) var(--table-cell-padding-inline);
+  color: var(--table-caption-color);
+  font-size: var(--size-sm-font-size);
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: var(--table-cell-padding-block) var(--table-cell-padding-inline);
+  border-bottom: var(--table-border-width) solid var(--table-border-color);
+  text-align: left;
+}
+
+.table th {
+  background: var(--table-header-bg);
+  font-weight: var(--table-header-font-weight);
+}
+
+.table-scroll--sticky-header .table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.table--compact th,
+.table--compact td {
+  padding-block: var(--table-compact-padding-block);
+  padding-inline: var(--table-compact-padding-inline);
+}
+
+.table--striped tbody tr:nth-child(even) {
+  background: var(--table-striped-bg);
+}
+
+.table--hover tbody tr:hover {
+  background: var(--table-hover-bg);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}

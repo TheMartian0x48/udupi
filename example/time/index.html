@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Udupi Time component showcase">
+		<title>Udupi — Time showcase</title>
+		<script>
+			// Applies a theme chosen on the index page (see example/theme-toggle.mjs)
+			// before first paint, so navigating here doesn't flash the wrong theme.
+			(function () {
+				try {
+					var theme = localStorage.getItem("udupi-theme")
+					if (theme && theme !== "system") {
+						document.documentElement.setAttribute("data-theme", theme)
+					}
+				} catch (error) {}
+			})()
+		</script>
+		<link rel="stylesheet" href="/dist/styles/udupi.css">
+		<link rel="stylesheet" href="/example/style.css">
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="wordmark" href="/" aria-label="Udupi home">Udupi</a>
+			<span class="header-detail">ReScript HTML primitives</span>
+			<span class="source-link" id="source-link"></span>
+		</header>
+
+		<main id="top">
+			<section class="hero">
+				<p class="eyebrow">A small ReScript UI library</p>
+				<h1>Time, made from typed HTML.</h1>
+				<p class="hero-copy">
+					Udupi renders a <code>&lt;time&gt;</code> element server-side with the raw ISO
+					timestamp, then formats it client-side via Intl.DateTimeFormat once the
+					page loads — see the "Formats" section below.
+				</p>
+				<div class="hero-actions" id="hero-time"></div>
+			</section>
+
+			<section class="component-intro" aria-labelledby="time-title">
+				<div>
+					<p class="eyebrow">Component</p>
+					<h2 id="time-title">Time</h2>
+				</div>
+				<p>
+					A semantic <code>&lt;time&gt;</code> element. Passing a
+					<code>format</code> attaches the "udupi-time" Stimulus controller, which
+					reformats the element's text using the viewer's locale.
+				</p>
+			</section>
+
+			<section class="showcase-grid" aria-label="Time examples">
+				<article class="showcase-card">
+					<p class="card-label">Formats</p>
+					<div class="button-row" id="formats"></div>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Unformatted (raw ISO)</p>
+					<div class="button-row" id="unformatted"></div>
+				</article>
+			</section>
+
+			<section class="api-section" id="api" aria-labelledby="api-title">
+				<div class="api-copy">
+					<p class="eyebrow">Typed by default</p>
+					<h2 id="api-title">Build a time element in ReScript.</h2>
+					<p>
+						Compose a typed prop record, then render it to portable HTML. The
+						output works wherever an HTML string is useful.
+					</p>
+				</div>
+				<pre><code>let published = Udupi.Time.make(
+  ~value=Date.fromString("2026-03-05T14:30:00.000Z"),
+  ~format=Udupi.Time.Human,
+)
+
+let html = Udupi.Time.render(published)</code></pre>
+			</section>
+		</main>
+
+		<footer>
+			<span>Udupi</span>
+			<span>Typed primitives for the web.</span>
+		</footer>
+
+		<script type="module" src="/example/time/dist/TimeMain.dist.js"></script>
+	</body>
+</html>

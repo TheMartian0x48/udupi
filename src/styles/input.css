@@ -1,0 +1,41 @@
+:root {
+  --input-radius: var(--radius-md);
+  --input-border-width: var(--border-width-default);
+  --input-border-color: var(--color-border-dark);
+  --input-bg: var(--color-bg-secondary);
+  --input-error-border: var(--color-danger-outline-border);
+  --input-disabled-opacity: var(--button-disabled-opacity);
+  --input-focus-ring: var(--color-focus-ring);
+  --input-transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.input {
+  width: 100%;
+  padding-block: var(--size-default-padding-block);
+  padding-inline: var(--size-default-padding-inline);
+  color: var(--color-text);
+  background: var(--input-bg);
+  border: var(--input-border-width) solid var(--input-border-color);
+  border-radius: var(--input-radius);
+  font-family: inherit;
+  font-size: var(--size-default-font-size);
+  transition: var(--input-transition);
+}
+
+.input:focus-visible {
+  outline: 3px solid var(--input-focus-ring);
+  outline-offset: 2px;
+}
+
+.input--error {
+  border-color: var(--input-error-border);
+}
+
+.input--disabled {
+  cursor: not-allowed;
+  opacity: var(--input-disabled-opacity);
+}
+
+.input--radius-none {
+  border-radius: 0;
+}

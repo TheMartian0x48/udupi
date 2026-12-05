@@ -1,0 +1,46 @@
+:root {
+  --divider-color: var(--color-border);
+  --divider-thickness: var(--border-width-default);
+  --divider-gap: var(--spacing-3);
+  --divider-label-color: var(--color-text-muted);
+}
+
+.divider {
+  border: 0;
+  background: none;
+}
+
+.divider--horizontal:not(.divider--labelled) {
+  width: 100%;
+  height: var(--divider-thickness);
+  margin-block: var(--divider-gap);
+  background: var(--divider-color);
+}
+
+.divider--horizontal.divider--labelled {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin-block: var(--divider-gap);
+}
+
+.divider__line {
+  flex: 1;
+  height: var(--divider-thickness);
+  background: var(--divider-color);
+}
+
+.divider__label {
+  padding-inline: var(--spacing-2);
+  color: var(--divider-label-color);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+.divider--vertical {
+  display: inline-block;
+  align-self: stretch;
+  width: var(--divider-thickness);
+  margin-inline: var(--divider-gap);
+  background: var(--divider-color);
+}

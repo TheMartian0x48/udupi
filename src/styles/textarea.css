@@ -1,0 +1,45 @@
+:root {
+  --textarea-radius: var(--radius-md);
+  --textarea-border-width: var(--border-width-default);
+  --textarea-border-color: var(--color-border-dark);
+  --textarea-bg: var(--color-bg-secondary);
+  --textarea-error-border: var(--color-danger-outline-border);
+  --textarea-disabled-opacity: var(--button-disabled-opacity);
+  --textarea-focus-ring: var(--color-focus-ring);
+  --textarea-transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.textarea {
+  display: block;
+  width: 100%;
+  padding-block: var(--size-default-padding-block);
+  padding-inline: var(--size-default-padding-inline);
+  color: var(--color-text);
+  background: var(--textarea-bg);
+  border: var(--textarea-border-width) solid var(--textarea-border-color);
+  border-radius: var(--textarea-radius);
+  font-family: inherit;
+  font-size: var(--size-default-font-size);
+  line-height: var(--line-height-normal);
+  resize: vertical;
+  transition: var(--textarea-transition);
+}
+
+.textarea:focus-visible {
+  outline: 3px solid var(--textarea-focus-ring);
+  outline-offset: 2px;
+}
+
+.textarea--error {
+  border-color: var(--textarea-error-border);
+}
+
+.textarea--disabled {
+  cursor: not-allowed;
+  opacity: var(--textarea-disabled-opacity);
+  resize: none;
+}
+
+.textarea--radius-none {
+  border-radius: 0;
+}

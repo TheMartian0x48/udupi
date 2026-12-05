@@ -1,0 +1,101 @@
+:root {
+  --slider-track-height: var(--spacing-1);
+  --slider-track-bg: var(--color-border-dark);
+  --slider-fill-bg: var(--color-primary);
+  --slider-thumb-size: var(--icon-size-sm);
+  --slider-thumb-bg: var(--color-bg-secondary);
+  --slider-thumb-border: var(--color-primary);
+  --slider-thumb-border-width: var(--border-width-bold);
+  --slider-disabled-opacity: var(--button-disabled-opacity);
+  --slider-focus-ring: var(--color-focus-ring);
+  --slider-gap: var(--spacing-2);
+}
+
+.slider-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--slider-gap);
+  width: 100%;
+}
+
+.slider-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+}
+
+.slider-label {
+  color: var(--color-text);
+  font-size: var(--size-default-font-size);
+}
+
+.slider-value {
+  color: var(--color-text-secondary);
+  font-size: var(--size-sm-font-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: var(--slider-thumb-size);
+  background: linear-gradient(
+    to right,
+    var(--slider-fill-bg) 0%,
+    var(--slider-fill-bg) var(--slider-pct, 0%),
+    var(--slider-track-bg) var(--slider-pct, 0%),
+    var(--slider-track-bg) 100%
+  );
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: var(--slider-track-height);
+  background: transparent;
+  border-radius: var(--radius-full);
+}
+
+.slider::-moz-range-track {
+  height: var(--slider-track-height);
+  background: transparent;
+  border-radius: var(--radius-full);
+}
+
+.slider::-moz-range-progress {
+  height: var(--slider-track-height);
+  background: var(--slider-fill-bg);
+  border-radius: var(--radius-full);
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  margin-top: calc((var(--slider-track-height) - var(--slider-thumb-size)) / 2);
+  background: var(--slider-thumb-bg);
+  border: var(--slider-thumb-border-width) solid var(--slider-thumb-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: var(--slider-thumb-size);
+  height: var(--slider-thumb-size);
+  background: var(--slider-thumb-bg);
+  border: var(--slider-thumb-border-width) solid var(--slider-thumb-border);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.slider:focus-visible {
+  outline: 3px solid var(--slider-focus-ring);
+  outline-offset: 2px;
+}
+
+.slider--disabled {
+  cursor: not-allowed;
+  opacity: var(--slider-disabled-opacity);
+}

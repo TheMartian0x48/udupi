@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Udupi component examples">
+		<title>Udupi — Component examples</title>
+		<script>
+			// Applies a stored theme before first paint, so there's no flash of
+			// the wrong theme on reload. See example/theme-toggle.mjs for the
+			// interactive side (reacting to the radio group in the footer).
+			(function () {
+				try {
+					var theme = localStorage.getItem("udupi-theme")
+					if (theme && theme !== "system") {
+						document.documentElement.setAttribute("data-theme", theme)
+					}
+				} catch (error) {}
+			})()
+		</script>
+		<link rel="stylesheet" href="/dist/styles/udupi.css">
+		<link rel="stylesheet" href="/example/style.css">
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="wordmark" href="/" aria-label="Udupi home">Udupi</a>
+			<span class="header-detail">ReScript HTML primitives</span>
+		</header>
+
+		<main id="top">
+			<section class="hero">
+				<p class="eyebrow">A small ReScript UI library</p>
+				<h1>Typed components, rendered as HTML.</h1>
+				<p class="hero-copy">
+					Udupi renders framework-independent HTML strings from typed ReScript
+					props. Pick a component below to see it in action.
+				</p>
+			</section>
+
+			<section class="showcase-grid" aria-label="Component examples">
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/accordion">Accordion</a></h2>
+					<p>A vertically stacked set of interactive headings, built on native details/summary elements.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/alert">Alert</a></h2>
+					<p>An accessible feedback message with a status icon, title, and dismiss affordance.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/autocomplete">Autocomplete</a></h2>
+					<p>A searchable dropdown with client-side filtering and full keyboard navigation.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/badge">Badge</a></h2>
+					<p>A small label for status, counts, or categories, with optional icon and dismiss affordances.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/button">Button</a></h2>
+					<p>A flexible action control with composable visual variants, sizes, and geometry.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/checkbox">Checkbox</a></h2>
+					<p>An accessible checkbox with checked, indeterminate, error, and disabled states.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/dialog">Dialog</a></h2>
+					<p>A modal window built on the native dialog element.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/divider">Divider</a></h2>
+					<p>A visual separator to organize content groups, horizontal or vertical.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/drawer">Drawer</a></h2>
+					<p>A slide-over panel built on the native dialog element.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/form-field">FormField</a></h2>
+					<p>A consistent layout for form controls: label, error, and help text.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/dropzone">Dropzone</a></h2>
+					<p>A drag-and-drop file upload area with paste and preview support.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/dropdown">Dropdown</a></h2>
+					<p>A collapsible menu built on the native details/summary pattern.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/icon">Icon</a></h2>
+					<p>Self-hosted Phosphor icon fonts with a typed weight and icon name.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/input">Input</a></h2>
+					<p>A versatile, themeable HTML input with full accessibility coverage.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/label">Label</a></h2>
+					<p>A semantic form label with required and disabled states.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/link">Link</a></h2>
+					<p>A semantic anchor styled like a button, for navigation rather than in-page actions.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/list">ListGroup</a></h2>
+					<p>A flexible list container with row-level active, disabled, and icon states.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/mail">Mail</a></h2>
+					<p>A mailto: anchor for contact links.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/radio">Radio</a></h2>
+					<p>An accessible radio input with checked, error, and disabled states.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/select">Select</a></h2>
+					<p>A custom-styled dropdown selection list, wrapping a native select.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/slider">Slider</a></h2>
+					<p>A customizable range input with optional value display.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/stepper">Stepper</a></h2>
+					<p>A progress indicator for sequential multi-step tasks.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/switch">Switch</a></h2>
+					<p>A toggle for settings and preferences, with checked, error, disabled, and size states.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/table">Table</a></h2>
+					<p>A responsive, themeable data table with striped, hover, compact, and sticky-header states.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/tabs">Tabs</a></h2>
+					<p>A WAI-ARIA tabs pattern with full keyboard navigation.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/textarea">Textarea</a></h2>
+					<p>A themeable, multi-line text input field with error, disabled, and radius states.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/time">Time</a></h2>
+					<p>A semantic time element, formatted client-side to the viewer's locale.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/toast">Toast</a></h2>
+					<p>A static or dynamic notification, with a window.showToast(...) API for the latter.</p>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Component</p>
+					<h2><a href="/tooltip">Tooltip</a></h2>
+					<p>A hover/focus-revealed tooltip bubble, positioned on any side of its trigger.</p>
+				</article>
+			</section>
+		</main>
+
+		<footer>
+			<span>Udupi</span>
+			<div class="theme-switcher" role="radiogroup" aria-label="Theme">
+				<span class="theme-switcher__label">Theme</span>
+				<div class="theme-switcher__options" id="theme-switcher"></div>
+			</div>
+			<span>Typed primitives for the web.</span>
+		</footer>
+
+		<script type="module" src="/example/dist/IndexMain.dist.js"></script>
+		<script type="module" src="/example/theme-toggle.mjs"></script>
+	</body>
+</html>

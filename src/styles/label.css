@@ -1,0 +1,25 @@
+:root {
+  --label-font-size: var(--size-default-font-size);
+  --label-font-weight: var(--font-weight-semibold);
+  --label-color: var(--color-text);
+  --label-disabled-opacity: var(--button-disabled-opacity);
+  --label-required-color: var(--color-danger);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: var(--label-color);
+  font-size: var(--label-font-size);
+  font-weight: var(--label-font-weight);
+}
+
+.label--disabled {
+  cursor: not-allowed;
+  opacity: var(--label-disabled-opacity);
+}
+
+.label__required {
+  color: var(--label-required-color);
+}

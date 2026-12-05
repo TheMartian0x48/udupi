@@ -1,0 +1,25 @@
+{
+  "name": "udupi",
+  "sources": [
+    {
+      "dir": "src",
+      "subdirs": true
+    },
+    {
+      "dir": "example",
+      "subdirs": true,
+      "type": "dev"
+    }
+  ],
+  "package-specs": [
+    {
+      "module": "esmodule",
+      "in-source": true
+    }
+  ],
+  "suffix": ".mjs",
+  "dependencies": [],
+  "warnings": {
+    "error": "+101"
+  }
+}

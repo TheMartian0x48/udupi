@@ -1,0 +1,57 @@
+.tooltip-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip__content {
+  position: absolute;
+  z-index: 1;
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-fast);
+}
+
+.tooltip-wrapper:hover .tooltip__content,
+.tooltip-wrapper:focus-within .tooltip__content {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tooltip--radius-none .tooltip__content {
+  border-radius: 0;
+}
+
+.tooltip--top .tooltip__content {
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: var(--spacing-1);
+  transform: translateX(-50%);
+}
+
+.tooltip--bottom .tooltip__content {
+  top: 100%;
+  left: 50%;
+  margin-top: var(--spacing-1);
+  transform: translateX(-50%);
+}
+
+.tooltip--left .tooltip__content {
+  top: 50%;
+  right: 100%;
+  margin-right: var(--spacing-1);
+  transform: translateY(-50%);
+}
+
+.tooltip--right .tooltip__content {
+  top: 50%;
+  left: 100%;
+  margin-left: var(--spacing-1);
+  transform: translateY(-50%);
+}

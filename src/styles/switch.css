@@ -1,0 +1,137 @@
+:root {
+  --switch-gap: var(--spacing-2);
+  --switch-track-height: var(--icon-size-default);
+  --switch-track-width: calc(var(--switch-track-height) * 2);
+  --switch-track-height-sm: var(--icon-size-sm);
+  --switch-track-width-sm: calc(var(--switch-track-height-sm) * 2);
+  --switch-track-height-md: var(--icon-size-md);
+  --switch-track-width-md: calc(var(--switch-track-height-md) * 2);
+  --switch-track-height-lg: var(--icon-size-lg);
+  --switch-track-width-lg: calc(var(--switch-track-height-lg) * 2);
+  --switch-thumb-inset: var(--spacing-1);
+  --switch-track-bg: var(--color-border-dark);
+  --switch-checked-bg: var(--color-primary);
+  --switch-thumb-bg: var(--color-bg-secondary);
+  --switch-error-border: var(--color-danger-outline-border);
+  --switch-disabled-opacity: var(--button-disabled-opacity);
+  --switch-focus-ring: var(--color-focus-ring);
+  --switch-transition: background-color 160ms ease, transform 160ms ease, border-color 160ms ease;
+}
+
+.switch-container {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--switch-gap);
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.switch-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch-track {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  width: var(--switch-track-width);
+  height: var(--switch-track-height);
+  border-radius: var(--radius-full);
+  background: var(--switch-track-bg);
+  transition: var(--switch-transition);
+}
+
+.switch-track--sm {
+  width: var(--switch-track-width-sm);
+  height: var(--switch-track-height-sm);
+}
+
+.switch-track--md {
+  width: var(--switch-track-width-md);
+  height: var(--switch-track-height-md);
+}
+
+.switch-track--lg {
+  width: var(--switch-track-width-lg);
+  height: var(--switch-track-height-lg);
+}
+
+.switch-thumb {
+  position: absolute;
+  top: var(--switch-thumb-inset);
+  left: var(--switch-thumb-inset);
+  width: calc(var(--switch-track-height) - var(--switch-thumb-inset) * 2);
+  height: calc(var(--switch-track-height) - var(--switch-thumb-inset) * 2);
+  border-radius: var(--radius-full);
+  background: var(--switch-thumb-bg);
+  transition: var(--switch-transition);
+}
+
+.switch-track--sm .switch-thumb {
+  width: calc(var(--switch-track-height-sm) - var(--switch-thumb-inset) * 2);
+  height: calc(var(--switch-track-height-sm) - var(--switch-thumb-inset) * 2);
+}
+
+.switch-track--md .switch-thumb {
+  width: calc(var(--switch-track-height-md) - var(--switch-thumb-inset) * 2);
+  height: calc(var(--switch-track-height-md) - var(--switch-thumb-inset) * 2);
+}
+
+.switch-track--lg .switch-thumb {
+  width: calc(var(--switch-track-height-lg) - var(--switch-thumb-inset) * 2);
+  height: calc(var(--switch-track-height-lg) - var(--switch-thumb-inset) * 2);
+}
+
+.switch-input:checked ~ .switch-track {
+  background: var(--switch-checked-bg);
+}
+
+.switch-input:checked ~ .switch-track .switch-thumb {
+  transform: translateX(calc(var(--switch-track-width) - var(--switch-track-height)));
+}
+
+.switch-input:checked ~ .switch-track--sm .switch-thumb {
+  transform: translateX(calc(var(--switch-track-width-sm) - var(--switch-track-height-sm)));
+}
+
+.switch-input:checked ~ .switch-track--md .switch-thumb {
+  transform: translateX(calc(var(--switch-track-width-md) - var(--switch-track-height-md)));
+}
+
+.switch-input:checked ~ .switch-track--lg .switch-thumb {
+  transform: translateX(calc(var(--switch-track-width-lg) - var(--switch-track-height-lg)));
+}
+
+.switch-input:focus-visible ~ .switch-track {
+  outline: 3px solid var(--switch-focus-ring);
+  outline-offset: 2px;
+}
+
+.switch-container--error .switch-track {
+  border: var(--border-width-default) solid var(--switch-error-border);
+}
+
+.switch-container--disabled {
+  cursor: not-allowed;
+  opacity: var(--switch-disabled-opacity);
+}
+
+.switch-content {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+.switch-label {
+  user-select: none;
+}
+
+.switch-description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}

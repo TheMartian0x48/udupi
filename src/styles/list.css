@@ -1,0 +1,99 @@
+:root {
+  --list-radius: var(--radius-sm);
+  --list-gap: var(--spacing-1);
+  --list-item-gap: var(--spacing-2);
+  --list-item-padding-block: var(--spacing-2);
+  --list-item-padding-inline: var(--spacing-3);
+  --list-disabled-opacity: var(--button-disabled-opacity);
+  --list-active-bg: var(--color-primary-subtle-bg);
+  --list-active-color: var(--color-primary-subtle-text);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--list-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--list-radius);
+}
+
+.list--radius-none {
+  border-radius: 0;
+}
+
+/* Flex containers blockify their children's outer display but still
+   suppress native ::marker rendering on them — so bulleted/numbered lists
+   fall back to normal block flow to get real markers back. */
+.list--bulleted,
+.list--numbered {
+  display: block;
+  padding-inline-start: var(--spacing-6);
+}
+
+.list--bulleted > .list__item,
+.list--numbered > .list__item {
+  display: list-item;
+}
+
+.list--bulleted {
+  list-style: disc;
+}
+
+.list--numbered {
+  list-style: decimal;
+}
+
+.list--sm {
+  font-size: var(--font-size-sm);
+}
+
+.list--md {
+  font-size: var(--font-size-base);
+}
+
+.list--lg {
+  font-size: var(--font-size-lg);
+}
+
+.list--divided > .list__item {
+  border-bottom: var(--border-width-default) solid var(--color-border);
+}
+
+.list--divided > .list__item:last-child {
+  border-bottom: none;
+}
+
+.list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--list-item-gap);
+  padding-block: var(--list-item-padding-block);
+  padding-inline: var(--list-item-padding-inline);
+}
+
+.list__item--active {
+  border-radius: var(--list-radius);
+  background: var(--list-active-bg);
+  color: var(--list-active-color);
+}
+
+.list__item--disabled {
+  cursor: not-allowed;
+  opacity: var(--list-disabled-opacity);
+}
+
+.list__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--icon-size-default);
+  height: var(--icon-size-default);
+}
+
+.list__content {
+  flex: 1;
+  min-width: 0;
+}

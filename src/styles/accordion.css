@@ -1,0 +1,101 @@
+:root {
+  --accordion-gap: var(--spacing-2);
+  --accordion-radius: var(--radius-md);
+  --accordion-border-width: var(--border-width-default);
+  --accordion-border-color: var(--color-border);
+  --accordion-bg: var(--color-bg-secondary);
+  --accordion-summary-padding-block: var(--spacing-3);
+  --accordion-summary-padding-inline: var(--spacing-4);
+  --accordion-body-padding-inline: var(--spacing-4);
+  --accordion-body-padding-block: var(--spacing-3);
+  --accordion-icon-size: var(--icon-size-sm);
+  --accordion-icon-color: var(--color-text-muted);
+  --accordion-transition: background-color 160ms ease, border-color 160ms ease,
+    transform 160ms ease;
+  --accordion-focus-ring: var(--color-focus-ring);
+}
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.accordion__item {
+  transition: var(--accordion-transition);
+}
+
+.accordion--basic {
+  gap: var(--accordion-gap);
+}
+
+.accordion--basic .accordion__item {
+  border: var(--accordion-border-width) solid var(--accordion-border-color);
+  border-radius: var(--accordion-radius);
+  background: var(--accordion-bg);
+  overflow: hidden;
+}
+
+.accordion--bordered {
+  border: var(--accordion-border-width) solid var(--accordion-border-color);
+  border-radius: var(--accordion-radius);
+  background: var(--accordion-bg);
+  overflow: hidden;
+}
+
+.accordion--bordered .accordion__item + .accordion__item {
+  border-top: var(--accordion-border-width) solid var(--accordion-border-color);
+}
+
+.accordion--flush .accordion__item + .accordion__item {
+  border-top: var(--accordion-border-width) solid var(--accordion-border-color);
+}
+
+.accordion--radius-none,
+.accordion--radius-none .accordion__item {
+  border-radius: 0;
+}
+
+.accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--accordion-gap);
+  padding-block: var(--accordion-summary-padding-block);
+  padding-inline: var(--accordion-summary-padding-inline);
+  cursor: pointer;
+  font-weight: var(--font-weight-semibold);
+  list-style: none;
+}
+
+.accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion__summary:focus-visible {
+  outline: 3px solid var(--accordion-focus-ring);
+  outline-offset: 2px;
+}
+
+.accordion__title {
+  flex: 1;
+}
+
+.accordion__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--accordion-icon-color);
+  font-size: var(--accordion-icon-size);
+  transition: transform 160ms ease;
+}
+
+.accordion__item[open] .accordion__icon {
+  transform: rotate(180deg);
+}
+
+.accordion__body {
+  padding-inline: var(--accordion-body-padding-inline);
+  padding-block: 0 var(--accordion-body-padding-block);
+  color: var(--color-text-secondary);
+}

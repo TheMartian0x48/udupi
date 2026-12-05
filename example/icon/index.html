@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="Udupi Icon component showcase">
+		<title>Udupi — Icon showcase</title>
+		<script>
+			// Applies a theme chosen on the index page (see example/theme-toggle.mjs)
+			// before first paint, so navigating here doesn't flash the wrong theme.
+			(function () {
+				try {
+					var theme = localStorage.getItem("udupi-theme")
+					if (theme && theme !== "system") {
+						document.documentElement.setAttribute("data-theme", theme)
+					}
+				} catch (error) {}
+			})()
+		</script>
+		<link rel="stylesheet" href="/dist/styles/udupi.css">
+		<link rel="stylesheet" href="/dist/styles/icons/fonts.css">
+		<link rel="stylesheet" href="/dist/styles/icons/thin.css">
+		<link rel="stylesheet" href="/dist/styles/icons/light.css">
+		<link rel="stylesheet" href="/dist/styles/icons/regular.css">
+		<link rel="stylesheet" href="/dist/styles/icons/bold.css">
+		<link rel="stylesheet" href="/dist/styles/icons/fill.css">
+		<link rel="stylesheet" href="/dist/styles/icons/duotone.css">
+		<link rel="stylesheet" href="/example/style.css">
+	</head>
+	<body>
+		<header class="site-header">
+			<a class="wordmark" href="/" aria-label="Udupi home">Udupi</a>
+			<span class="header-detail">ReScript HTML primitives</span>
+			<span class="source-link" id="source-link"></span>
+		</header>
+
+		<main id="top">
+			<section class="hero">
+				<p class="eyebrow">A small ReScript UI library</p>
+				<h1>Icons, made from typed HTML.</h1>
+				<p class="hero-copy">
+					Udupi wraps the self-hosted Phosphor icon fonts in a typed ReScript
+					API — a closed set of weights, and an open set of icon names.
+				</p>
+				<div class="icon-row" id="states"></div>
+			</section>
+
+			<section class="component-intro" aria-labelledby="icon-title">
+				<div>
+					<p class="eyebrow">Component 03</p>
+					<h2 id="icon-title">Icon</h2>
+				</div>
+				<p>
+					Renders an <code>&lt;i&gt;</code> tag carrying Phosphor's weight and
+					icon classes, with font files bundled locally — no CDN required.
+				</p>
+			</section>
+
+			<section class="showcase-grid" aria-label="Icon examples">
+				<article class="showcase-card">
+					<p class="card-label">Weights</p>
+					<div class="icon-row" id="weights"></div>
+				</article>
+
+				<article class="showcase-card">
+					<p class="card-label">Names</p>
+					<div class="icon-row" id="names"></div>
+				</article>
+			</section>
+
+			<section class="api-section" id="api" aria-labelledby="api-title">
+				<div class="api-copy">
+					<p class="eyebrow">Typed by default</p>
+					<h2 id="api-title">Build an icon in ReScript.</h2>
+					<p>
+						Weight is a closed variant; icon name is a plain string, since
+						Phosphor ships over 1,500 icons under
+						<code>src/ph-*</code>-style slugs.
+					</p>
+				</div>
+				<pre><code>let bell = Udupi.Icon.make(
+  ~name="bell",
+  ~weight=Udupi.Icon.Weight.Duotone,
+)
+
+let html = Udupi.Icon.render(bell)</code></pre>
+			</section>
+		</main>
+
+		<footer>
+			<span>Udupi</span>
+			<span>Typed primitives for the web.</span>
+		</footer>
+
+		<script type="module" src="/example/icon/dist/IconMain.dist.js"></script>
+	</body>
+</html>

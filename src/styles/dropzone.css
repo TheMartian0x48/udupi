@@ -1,0 +1,150 @@
+:root {
+  --dropzone-radius: var(--radius-md);
+  --dropzone-border-width: var(--border-width-default);
+  --dropzone-border-color: var(--color-border-dark);
+  --dropzone-bg: var(--color-bg-secondary);
+  --dropzone-dragging-bg: var(--color-primary-subtle-bg);
+  --dropzone-dragging-border: var(--color-primary);
+  --dropzone-error-border: var(--color-danger-outline-border);
+  --dropzone-disabled-opacity: var(--button-disabled-opacity);
+  --dropzone-focus-ring: var(--color-focus-ring);
+  --dropzone-icon-size: var(--icon-size-lg);
+  --dropzone-transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.dropzone {
+  position: relative;
+  border: var(--dropzone-border-width) dashed var(--dropzone-border-color);
+  border-radius: var(--dropzone-radius);
+  background: var(--dropzone-bg);
+  transition: var(--dropzone-transition);
+}
+
+.dropzone--dragging {
+  background: var(--dropzone-dragging-bg);
+  border-color: var(--dropzone-dragging-border);
+}
+
+.dropzone--error {
+  border-color: var(--dropzone-error-border);
+}
+
+.dropzone--disabled {
+  cursor: not-allowed;
+  opacity: var(--dropzone-disabled-opacity);
+}
+
+.dropzone--radius-none {
+  border-radius: 0;
+}
+
+.dropzone__input:focus-visible + .dropzone__label,
+.dropzone__input:focus-visible ~ .dropzone__label {
+  outline: 3px solid var(--dropzone-focus-ring);
+  outline-offset: 2px;
+}
+
+.dropzone__label {
+  display: flex;
+  cursor: pointer;
+}
+
+.dropzone--disabled .dropzone__label {
+  cursor: not-allowed;
+}
+
+.dropzone__content,
+.dropzone__preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  width: 100%;
+  padding: var(--spacing-6);
+  text-align: center;
+}
+
+.dropzone__icon-wrapper {
+  font-size: var(--dropzone-icon-size);
+  color: var(--color-text-secondary);
+}
+
+.dropzone__text {
+  color: var(--color-text);
+  font-size: var(--size-default-font-size);
+}
+
+.dropzone__label-text {
+  font-weight: var(--font-weight-semibold);
+}
+
+.dropzone__help-text {
+  color: var(--color-text-secondary);
+  font-size: var(--size-sm-font-size);
+}
+
+.dropzone__file-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  width: 100%;
+}
+
+.dropzone__file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  padding-block: var(--size-sm-padding-block);
+  padding-inline: var(--size-sm-padding-inline);
+  border: var(--border-width-default) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  text-align: left;
+}
+
+.dropzone__file-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dropzone__file-name {
+  overflow: hidden;
+  color: var(--color-text);
+  font-size: var(--size-sm-font-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropzone__file-size {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.dropzone__file-remove {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-1);
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.dropzone__file-remove:hover {
+  color: var(--color-text);
+  background: var(--color-bg-secondary);
+}
+
+.dropzone__file-remove:focus-visible {
+  outline: 3px solid var(--dropzone-focus-ring);
+  outline-offset: 2px;
+}
+
+.dropzone__file-remove i {
+  font-size: var(--icon-size-sm);
+}
